@@ -1,93 +1,357 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flowboard — Project management</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boardwalk Lite</title>
 <style>
-:root{--bg:#f5f6fa;--panel:#fff;--ink:#202436;--muted:#737b91;--line:#e8eaf0;--accent:#6258e8;--accent2:#eeeaff;--shadow:0 8px 28px #2024360d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b9b4ff;outline-offset:2px}
-.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:750;letter-spacing:-.5px}.logo{width:30px;height:30px;border-radius:9px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:900}
-.topright{display:flex;align-items:center;gap:10px}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fce7d9;color:#9a4b24;font-weight:700}
-.wrap{max-width:1440px;margin:auto;padding:30px 28px 50px}.heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:24px}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:10px;color:var(--muted);font-weight:800}.heading h1{font-size:28px;letter-spacing:-1px;margin:4px 0}.sub{color:var(--muted);margin:0}.actions{display:flex;gap:9px;flex-wrap:wrap}
-.btn{padding:9px 14px;border-radius:9px;background:white;color:var(--ink);border:1px solid var(--line);font-weight:650}.btn:hover{background:#f8f8fc}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.primary:hover{background:#5147d2}.soft{background:var(--accent2);color:var(--accent);border-color:transparent}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 16px}.tabs{display:flex;gap:5px;background:#eaeaf1;padding:4px;border-radius:10px}.tab{padding:7px 12px;border-radius:7px;background:transparent;color:var(--muted);font-weight:650}.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #00000012}
-.search{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 12px;width:min(270px,42vw)}
-.board{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding:4px 2px 20px;min-height:420px}
-.column{width:285px;min-width:285px;background:#eef0f6;border-radius:13px;padding:12px;max-height:calc(100vh - 250px);overflow-y:auto;transition:background .15s}
-.column.over{background:#e5e1ff;outline:2px dashed var(--accent)}
-.colhead{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px}.coltitle{font-weight:750;display:flex;gap:8px;align-items:center}.count{font-size:11px;color:var(--muted);background:#fff;border-radius:20px;padding:2px 7px}.dots{background:transparent;color:var(--muted);font-size:19px;padding:0 5px}
-.cards{display:flex;flex-direction:column;gap:9px;min-height:24px}.task{background:#fff;border:1px solid #e8e9ef;border-radius:10px;padding:12px;box-shadow:0 2px 5px #1b214008;cursor:grab}.task:active{cursor:grabbing}.task.dragging{opacity:.4}.task h3{font-size:13px;margin:0 0 7px;font-weight:700}.task p{font-size:12px;color:var(--muted);margin:0 0 11px;white-space:pre-wrap}.taskfoot{display:flex;align-items:center;justify-content:space-between}.tag{font-size:10px;padding:4px 7px;border-radius:5px;background:#f0edff;color:#6155d8;font-weight:700}.tag.green{background:#e5f6ed;color:#218451}.tag.orange{background:#fff0df;color:#a76316}.tag.red{background:#ffe9e9;color:#bb4545}.due{font-size:10px;color:var(--muted)}.addcard{width:100%;text-align:left;color:#777f91;background:transparent;padding:10px 5px 4px;font-weight:650}.addcard:hover{color:var(--accent)}.addlist{height:44px;min-width:170px;background:#e8e9f0;color:#646b7c;border-radius:12px;font-weight:700}
-.empty{color:#8b91a2;text-align:center;padding:35px 10px;font-size:13px}.summary{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);max-width:850px}.summary h2{font-size:17px;margin:0 0 7px}.summary p{color:var(--muted);margin:0 0 15px}.summaryout{white-space:pre-wrap;line-height:1.7;color:#34394a}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.stat{background:#f6f6fb;padding:10px 13px;border-radius:9px;min-width:110px}.stat strong{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
-.modalback{position:fixed;inset:0;background:#17182a66;display:none;place-items:center;padding:18px;z-index:10}.modalback.show{display:grid}.modal{background:#fff;width:min(480px,100%);border-radius:16px;padding:22px;box-shadow:0 25px 80px #17182a44}.modal h2{margin:0 0 17px;font-size:19px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:#555d70;font-weight:700}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:8px;padding:10px;background:white;color:var(--ink);width:100%}.field textarea{min-height:86px;resize:vertical}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.hint{font-size:11px;color:var(--muted);margin-top:10px}
-@media(max-width:650px){.top{padding:0 16px}.wrap{padding:22px 15px}.heading{flex-direction:column}.heading h1{font-size:24px}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.column{max-height:unset}.board{min-height:300px}}
+  /* ---------- Look and feel ---------- */
+  :root { --bg:#eef1f5; --list:#dde3ea; --card:#fff; --text:#1c2530; --muted:#5d6b7a; --accent:#2d59d6; --line:#c5ced8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 16px; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0 8px 0 0; }
+  button, select, input, textarea { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; color:inherit; }
+  button { cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .spacer { flex:1; }
+
+  /* The board is a horizontal row of list columns */
+  #board { flex:1; display:flex; align-items:flex-start; gap:12px; padding:16px; overflow-x:auto; }
+  .list { flex:0 0 270px; background:var(--list); border-radius:10px; padding:8px; max-height:100%; display:flex; flex-direction:column; }
+  .list-head { display:flex; gap:4px; align-items:center; margin-bottom:8px; }
+  .list-head input { flex:1; min-width:0; font-weight:600; background:transparent; border-color:transparent; }
+  .list-head input:focus { background:#fff; border-color:var(--line); }
+  .cards { display:flex; flex-direction:column; gap:8px; min-height:30px; overflow-y:auto; }
+  .cards.over { outline:2px dashed var(--accent); outline-offset:2px; border-radius:6px; }
+  .card { background:var(--card); padding:8px 10px; border-radius:8px; box-shadow:0 1px 2px rgba(0,0,0,.15); cursor:grab; }
+  .card.dragging { opacity:.4; }
+  .card .notes { color:var(--muted); font-size:12px; margin-top:4px; white-space:pre-wrap; }
+  .card .actions { display:flex; gap:4px; margin-top:6px; }
+  .card .actions button { padding:1px 8px; font-size:12px; }
+  .add { margin-top:8px; width:100%; text-align:left; border:0; background:transparent; color:var(--muted); }
+  .add:hover { background:#fff; }
+  .new-list { flex:0 0 270px; }
+
+  /* Pop-up used for editing a card and for the AI summary */
+  #modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-start; justify-content:center; padding:6vh 16px; overflow:auto; }
+  #modal.open { display:flex; }
+  .box { background:#fff; border-radius:12px; padding:16px; width:min(520px,100%); display:flex; flex-direction:column; gap:10px; }
+  .box h2 { margin:0; font-size:17px; }
+  .box label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+  .row { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+  .summary { white-space:pre-wrap; background:var(--bg); padding:10px; border-radius:8px; max-height:50vh; overflow:auto; }
+  .hint { font-size:12px; color:var(--muted); margin:0; }
 </style>
 </head>
 <body>
-<header class="top"><div class="brand"><div class="logo">F</div> flowboard</div><div class="topright"><span style="color:var(--muted);font-size:12px">Workspace</span><div class="avatar">A</div></div></header>
-<main class="wrap">
-  <section class="heading"><div><div class="eyebrow">Workspace / Product</div><h1 id="boardName">Product launch</h1><p class="sub">Plan work, keep momentum, ship together.</p></div><div class="actions"><button class="btn" id="renameBtn">✎ Rename board</button><button class="btn soft" id="summaryBtn">✦ AI summary</button><button class="btn primary" id="newTaskBtn">＋ Add card</button></div></section>
-  <section class="toolbar"><div class="tabs"><button class="tab active">Board</button><button class="tab" id="summaryTab">AI insights</button></div><input class="search" id="search" placeholder="⌕  Search cards…"></section>
-  <section id="board" class="board" aria-label="Kanban board"></section>
-  <section id="insights" style="display:none"><div class="summary"><h2>✦ AI board summary</h2><p>Get a quick read on progress, priorities, and blockers.</p><div class="stats" id="stats"></div><div class="summaryout" id="summaryOutput">Select “Generate summary” to analyse this board.</div><div class="actions" style="margin-top:18px"><button class="btn primary" id="generateBtn">✦ Generate summary</button><button class="btn" id="apiBtn">Set Gemini API key</button></div><div class="hint">Without an API key, Flowboard creates a useful local summary. Add a Gemini API key for an AI-generated narrative. Your key stays in this browser's local storage.</div></div></section>
-</main>
-<div class="modalback" id="modalback"><form class="modal" id="modal"><h2 id="modalTitle">Add card</h2><div id="modalFields"></div><div class="modalactions"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary" type="submit">Save</button></div></form></div>
+
+<header>
+  <h1>Boardwalk Lite</h1>
+  <select id="boardSelect" aria-label="Board"></select>
+  <button id="newBoard">New board</button>
+  <button id="renameBoard">Rename</button>
+  <button id="deleteBoard">Delete</button>
+  <span class="spacer"></span>
+  <button id="summaryBtn" class="primary">AI summary</button>
+</header>
+
+<main id="board"></main>
+<div id="modal"><div class="box" id="box"></div></div>
+
 <script>
-const KEY='flowboard-data-v1', APIKEY='flowboard-gemini-key';
-const seed={name:'Product launch',lists:[
-{id:'todo',name:'To do',cards:[
-{id:'c1',title:'Define launch goals',desc:'Align on the primary audience and success metrics.',tag:'Planning',due:'2026-11-25'},
-{id:'c2',title:'Review competitor landscape',desc:'Collect examples and identify our differentiators.',tag:'Research',due:'2026-11-27'},
-{id:'c3',title:'Create launch checklist',desc:'Capture dependencies, owners, and key dates.',tag:'Planning',due:''}]},
-{id:'progress',name:'In progress',cards:[
-{id:'c4',title:'Design landing page',desc:'Explore the hero section and responsive layouts.',tag:'Design',due:'2026-11-24'},
-{id:'c5',title:'Set up analytics events',desc:'Track signups, activation, and conversion.',tag:'Engineering',due:'2026-11-26'}]},
-{id:'review',name:'Review',cards:[
-{id:'c6',title:'Review onboarding copy',desc:'Check clarity, tone, and product terminology.',tag:'Content',due:'2026-11-23'}]},
-{id:'done',name:'Done',cards:[
-{id:'c7',title:'Create project workspace',desc:'Set up the initial project structure.',tag:'Setup',due:''}]}]};
-let data=load(),editing=null,activeList=null;
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch{return structuredClone(seed)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- document.getElementById('boardName').textContent=data.name;
- const q=document.getElementById('search').value.toLowerCase();
- document.getElementById('board').innerHTML=data.lists.map(l=>`<section class="column" data-list="${l.id}"><div class="colhead"><div class="coltitle">${esc(l.name)} <span class="count">${l.cards.length}</span></div><button class="dots" title="Rename list" data-rename-list="${l.id}">···</button></div><div class="cards" data-drop="${l.id}">${l.cards.filter(c=>(c.title+' '+c.desc+' '+c.tag).toLowerCase().includes(q)).map(c=>cardHTML(c,l.id)).join('')}</div><button class="addcard" data-add="${l.id}">＋ Add a card</button></section>`).join('')+`<button class="addlist" id="addList">＋ Add another list</button>`;
- document.querySelectorAll('.task').forEach(el=>{el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',JSON.stringify({card:el.dataset.card,from:el.dataset.from}));e.dataTransfer.effectAllowed='move';el.classList.add('dragging')});el.addEventListener('dragend',()=>el.classList.remove('dragging'))});
- document.querySelectorAll('[data-drop]').forEach(el=>{el.addEventListener('dragover',e=>{e.preventDefault();el.closest('.column').classList.add('over')});el.addEventListener('dragleave',()=>el.closest('.column').classList.remove('over'));el.addEventListener('drop',e=>{e.preventDefault();el.closest('.column').classList.remove('over');try{const d=JSON.parse(e.dataTransfer.getData('text/plain'));moveCard(d.card,d.from,el.dataset.drop)}catch{}})});
+/* =====================================================================
+   1. DATA
+   Everything lives in one object called `data`, saved to localStorage.
+   boards -> lists -> cards.
+   ===================================================================== */
+const STORE = 'boardwalk-lite';
+const uid = () => Math.random().toString(36).slice(2, 9);   // short random id
+
+function sampleData() {
+  const board = {
+    id: uid(), name: 'My first board',
+    lists: [
+      { id: uid(), title: 'To do',  cards: [
+        { id: uid(), title: 'Plan the week',   notes: 'List the three most important tasks.' },
+        { id: uid(), title: 'Book dentist',    notes: '' } ] },
+      { id: uid(), title: 'Doing',  cards: [
+        { id: uid(), title: 'Finish project report', notes: 'Draft is half done. Needs charts.' } ] },
+      { id: uid(), title: 'Done',   cards: [
+        { id: uid(), title: 'Pay electricity bill', notes: '' } ] }
+    ]
+  };
+  return { boards: [board], active: board.id };
 }
-function cardHTML(c,list){const tagClass=/engineering|bug/i.test(c.tag)?'red':/design|content/i.test(c.tag)?'orange':'green';return `<article class="task" draggable="true" data-card="${c.id}" data-from="${list}"><h3>${esc(c.title)}</h3>${c.desc?`<p>${esc(c.desc)}</p>`:''}<div class="taskfoot"><span class="tag ${tagClass}">${esc(c.tag||'Task')}</span><span class="due">${c.due?'◷ '+esc(c.due):''}</span></div><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="dots" title="Edit card" data-edit="${c.id}" data-list="${list}">✎</button><button class="dots" title="Delete card" data-delete="${c.id}" data-list="${list}">×</button></div></article>`}
-function moveCard(id,from,to){if(from===to)return;const a=data.lists.find(x=>x.id===from),b=data.lists.find(x=>x.id===to);if(!a||!b)return;const i=a.cards.findIndex(c=>c.id===id);if(i<0)return;b.cards.push(a.cards.splice(i,1)[0]);save();render()}
-function showModal(title,fields,submit){document.getElementById('modalTitle').textContent=title;document.getElementById('modalFields').innerHTML=fields;document.getElementById('modalback').classList.add('show');document.getElementById('modal').onsubmit=e=>{e.preventDefault();submit(new FormData(e.target));closeModal()}}
-function closeModal(){document.getElementById('modalback').classList.remove('show')}
-function cardFields(c={}){return `<div class="field"><label>Card title</label><input name="title" required maxlength="100" value="${esc(c.title||'')}" placeholder="e.g. Prepare launch plan"></div><div class="field"><label>Description</label><textarea name="desc" placeholder="Add details…">${esc(c.desc||'')}</textarea></div><div class="field"><label>Label</label><select name="tag">${['Planning','Research','Design','Engineering','Content','Bug','Other'].map(x=>`<option ${c.tag===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Due date</label><input name="due" type="date" value="${esc(c.due||'')}"></div>`}
-function addCard(list,c=null){activeList=list;editing=c?.id||null;showModal(c?'Edit card':'Add card',cardFields(c||{}),f=>{const obj={id:c?.id||'c'+Date.now(),title:f.get('title').trim(),desc:f.get('desc').trim(),tag:f.get('tag'),due:f.get('due')};if(c){const l=data.lists.find(x=>x.id===list);l.cards[l.cards.findIndex(x=>x.id===c.id)]=obj}else data.lists.find(x=>x.id===list).cards.push(obj);save();render()})}
-document.addEventListener('click',e=>{
- const add=e.target.closest('[data-add]');if(add)addCard(add.dataset.add);
- const edit=e.target.closest('[data-edit]');if(edit){const l=data.lists.find(x=>x.id===edit.dataset.list),c=l.cards.find(x=>x.id===edit.dataset.edit);addCard(l.id,c)}
- const del=e.target.closest('[data-delete]');if(del&&confirm('Delete this card?')){const l=data.lists.find(x=>x.id===del.dataset.list);l.cards=l.cards.filter(x=>x.id!==del.dataset.delete);save();render()}
- const rn=e.target.closest('[data-rename-list]');if(rn){const l=data.lists.find(x=>x.id===rn.dataset.renameList);const name=prompt('List name',l.name);if(name?.trim()){l.name=name.trim();save();render()}}
- if(e.target.id==='addList')showModal('Add a list',`<div class="field"><label>List name</label><input name="name" required placeholder="e.g. Ready for launch"></div>`,f=>{data.lists.push({id:'l'+Date.now(),name:f.get('name').trim(),cards:[]});save();render()});
+
+function load() {
+  try { const saved = JSON.parse(localStorage.getItem(STORE)); if (saved && saved.boards) return saved; } catch (e) {}
+  return sampleData();
+}
+let data = load();
+
+// Save then redraw. Every change below goes through this one function.
+function commit() {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+  render();
+}
+
+const currentBoard = () => data.boards.find(b => b.id === data.active);
+
+/* =====================================================================
+   2. SMALL HELPER FOR BUILDING HTML
+   el('div', {class:'x'}, 'text', childElement) -> a DOM element.
+   Using textContent (not innerHTML) keeps user text safe from HTML injection.
+   ===================================================================== */
+function el(tag, attrs = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [key, val] of Object.entries(attrs)) {
+    if (key.startsWith('on')) node.addEventListener(key.slice(2), val);   // onclick -> click
+    else node.setAttribute(key, val);
+  }
+  kids.flat().forEach(k => node.append(k));    // strings become text nodes automatically
+  return node;
+}
+
+/* =====================================================================
+   3. DRAWING THE BOARD
+   ===================================================================== */
+function render() {
+  // Header: the board picker
+  const select = document.getElementById('boardSelect');
+  select.replaceChildren(...data.boards.map(b => el('option', { value: b.id }, b.name)));
+  select.value = data.active;
+
+  // Main area: one column per list
+  const main = document.getElementById('board');
+  const board = currentBoard();
+  main.replaceChildren();
+  if (!board) { main.append(el('p', {}, 'No boards yet. Click "New board".')); return; }
+
+  board.lists.forEach(list => main.append(drawList(board, list)));
+
+  // The "add a list" box at the end
+  const input = el('input', { placeholder: '+ Add another list', 'aria-label': 'New list name' });
+  const form = el('form', { class: 'new-list', onsubmit: e => {
+    e.preventDefault();
+    if (!input.value.trim()) return;
+    board.lists.push({ id: uid(), title: input.value.trim(), cards: [] });
+    commit();
+  } }, input);
+  main.append(form);
+}
+
+function drawList(board, list) {
+  // Editable list title
+  const title = el('input', { value: list.title, 'aria-label': 'List title', onchange: e => {
+    list.title = e.target.value.trim() || list.title; commit();
+  } });
+  const remove = el('button', { title: 'Delete list', onclick: () => {
+    board.lists = board.lists.filter(l => l.id !== list.id); commit();
+  } }, '×');
+
+  const cardsBox = el('div', { class: 'cards' }, list.cards.map(card => drawCard(board, list, card)));
+
+  /* ---- Drag and drop, step 3: the list accepts a dropped card ---- */
+  cardsBox.addEventListener('dragover', e => { e.preventDefault(); cardsBox.classList.add('over'); });
+  cardsBox.addEventListener('dragleave', () => cardsBox.classList.remove('over'));
+  cardsBox.addEventListener('drop', e => {
+    e.preventDefault();
+    cardsBox.classList.remove('over');
+    const cardId = e.dataTransfer.getData('text/plain');
+    // Find which card we dropped above, by comparing the mouse height with each card's middle.
+    const others = [...cardsBox.querySelectorAll('.card:not(.dragging)')];
+    const next = others.find(c => e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2);
+    moveCard(board, cardId, list.id, next ? next.dataset.id : null);
+  });
+
+  // "Add a card" button turns into a small form when clicked
+  const addArea = el('div');
+  const showButton = () => addArea.replaceChildren(el('button', { class: 'add', onclick: showForm }, '+ Add a card'));
+  const showForm = () => {
+    const input = el('input', { placeholder: 'Card title', 'aria-label': 'Card title', style: 'width:100%' });
+    const form = el('form', { onsubmit: e => {
+      e.preventDefault();
+      if (!input.value.trim()) return;
+      list.cards.push({ id: uid(), title: input.value.trim(), notes: '' });
+      commit();
+    } }, input, el('div', { class: 'row', style: 'margin-top:6px' },
+      el('button', { type: 'button', onclick: showButton }, 'Cancel'),
+      el('button', { class: 'primary', type: 'submit' }, 'Add')));
+    addArea.replaceChildren(form);
+    input.focus();
+  };
+  showButton();
+
+  return el('section', { class: 'list' }, el('div', { class: 'list-head' }, title, remove), cardsBox, addArea);
+}
+
+function drawCard(board, list, card) {
+  const node = el('div', { class: 'card', draggable: 'true', 'data-id': card.id },
+    el('div', {}, card.title),
+    card.notes ? el('div', { class: 'notes' }, card.notes) : '',
+    el('div', { class: 'actions' },
+      // ← and → move a card to the neighbouring list (handy on phones, where dragging is awkward)
+      el('button', { title: 'Move left',  onclick: () => shift(board, list, card, -1) }, '←'),
+      el('button', { title: 'Move right', onclick: () => shift(board, list, card, +1) }, '→'),
+      el('button', { onclick: () => editCard(list, card) }, 'Edit')));
+
+  /* ---- Drag and drop, steps 1 and 2: pick up a card ---- */
+  node.addEventListener('dragstart', e => {
+    e.dataTransfer.setData('text/plain', card.id);   // remember which card is being dragged
+    e.dataTransfer.effectAllowed = 'move';
+    setTimeout(() => node.classList.add('dragging'), 0);
+  });
+  node.addEventListener('dragend', () => node.classList.remove('dragging'));
+  return node;
+}
+
+/* =====================================================================
+   4. MOVING AND EDITING CARDS
+   ===================================================================== */
+function moveCard(board, cardId, toListId, beforeCardId) {
+  let moved = null;
+  // 1. take the card out of whichever list it is in
+  board.lists.forEach(l => {
+    const i = l.cards.findIndex(c => c.id === cardId);
+    if (i > -1) moved = l.cards.splice(i, 1)[0];
+  });
+  if (!moved) return;
+  // 2. put it into the target list, before the card we dropped on (or at the end)
+  const target = board.lists.find(l => l.id === toListId);
+  const at = beforeCardId ? target.cards.findIndex(c => c.id === beforeCardId) : -1;
+  if (at === -1) target.cards.push(moved); else target.cards.splice(at, 0, moved);
+  commit();
+}
+
+function shift(board, list, card, step) {
+  const i = board.lists.indexOf(list) + step;
+  if (board.lists[i]) moveCard(board, card.id, board.lists[i].id, null);
+}
+
+function editCard(list, card) {
+  const title = el('input', { value: card.title });
+  const notes = el('textarea', { rows: '4' }); notes.value = card.notes;
+  openModal(
+    el('h2', {}, 'Edit card'),
+    el('label', {}, 'Title', title),
+    el('label', {}, 'Notes', notes),
+    el('div', { class: 'row' },
+      el('button', { onclick: () => { list.cards = list.cards.filter(c => c.id !== card.id); closeModal(); commit(); } }, 'Delete card'),
+      el('button', { onclick: closeModal }, 'Cancel'),
+      el('button', { class: 'primary', onclick: () => {
+        card.title = title.value.trim() || card.title; card.notes = notes.value; closeModal(); commit();
+      } }, 'Save')));
+}
+
+/* =====================================================================
+   5. POP-UP HELPERS
+   ===================================================================== */
+function openModal(...content) {
+  document.getElementById('box').replaceChildren(...content);
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('mousedown', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Small "type a name" pop-up used for creating and renaming boards
+function askName(heading, start, done) {
+  const input = el('input', { value: start });
+  const go = () => { if (input.value.trim()) { closeModal(); done(input.value.trim()); } };
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  openModal(el('h2', {}, heading), input,
+    el('div', { class: 'row' }, el('button', { onclick: closeModal }, 'Cancel'), el('button', { class: 'primary', onclick: go }, 'OK')));
+  input.focus(); input.select();
+}
+
+/* =====================================================================
+   6. BOARD BUTTONS
+   ===================================================================== */
+document.getElementById('boardSelect').onchange = e => { data.active = e.target.value; commit(); };
+document.getElementById('newBoard').onclick = () => askName('New board', '', name => {
+  const b = { id: uid(), name, lists: ['To do', 'Doing', 'Done'].map(t => ({ id: uid(), title: t, cards: [] })) };
+  data.boards.push(b); data.active = b.id; commit();
 });
-document.getElementById('newTaskBtn').onclick=()=>addCard(data.lists[0]?.id);
-document.getElementById('renameBtn').onclick=()=>{const n=prompt('Board name',data.name);if(n?.trim()){data.name=n.trim();save();render()}};
-document.getElementById('search').oninput=render;document.getElementById('cancel').onclick=closeModal;document.getElementById('modalback').onclick=e=>{if(e.target.id==='modalback')closeModal()};
-function switchTab(tab){const board=tab==='board';document.getElementById('board').style.display=board?'flex':'none';document.getElementById('insights').style.display=board?'none':'block';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',(x.id==='summaryTab')===!board))}
-document.querySelector('.tab').onclick=()=>switchTab('board');document.getElementById('summaryTab').onclick=()=>{switchTab('insights');generateSummary()};document.getElementById('summaryBtn').onclick=()=>{switchTab('insights');generateSummary()};
-function getStats(){const cards=data.lists.flatMap(l=>l.cards.map(c=>({...c,list:l.name})));return {cards,done:data.lists.find(l=>/done|complete/i.test(l.name))?.cards.length||0,progress:data.lists.find(l=>/progress|doing/i.test(l.name))?.cards.length||0}}
-async function generateSummary(){
- const s=getStats(),overdue=s.cards.filter(c=>c.due&&new Date(c.due+'T23:59:59')<new Date()&&!/done|complete/i.test(c.list));
- document.getElementById('stats').innerHTML=`<div class="stat"><strong>${s.cards.length}</strong><span>Total cards</span></div><div class="stat"><strong>${s.done}</strong><span>Completed</span></div><div class="stat"><strong>${s.progress}</strong><span>In progress</span></div><div class="stat"><strong>${overdue.length}</strong><span>Past due</span></div>`;
- const local=`Board: ${data.name}\n${s.cards.length} cards across ${data.lists.length} lists; ${s.done} in Done and ${s.progress} in progress. ${overdue.length} overdue item(s).\n\nBy list:\n${data.lists.map(l=>`• ${l.name}: ${l.cards.length} card(s)${l.cards.length?'; '+l.cards.map(c=>c.title).join(', '):''}`).join('\n')}\n\nSuggested focus: Review overdue work first, clarify owners and due dates for active tasks, then move completed cards into Done.`;
- const key=localStorage.getItem(APIKEY);
- document.getElementById('summaryOutput').textContent='Analysing your board…';
- if(key){try{const prompt=`You are a concise project manager. Analyse this kanban board and provide: 1) overall status, 2) top 3 priorities, 3) risks/blockers, 4) one recommended next action. Be specific and do not invent owners.\n\n${JSON.stringify({name:data.name,lists:data.lists})}`;const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});const j=await r.json();if(!r.ok)throw Error(j.error?.message||'Gemini request failed');document.getElementById('summaryOutput').textContent=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||local}catch(e){document.getElementById('summaryOutput').textContent=local+'\n\nAI note: '+e.message}}
- else document.getElementById('summaryOutput').textContent=local;
+document.getElementById('renameBoard').onclick = () => {
+  const b = currentBoard(); if (b) askName('Rename board', b.name, name => { b.name = name; commit(); });
+};
+document.getElementById('deleteBoard').onclick = () => {
+  const b = currentBoard(); if (!b) return;
+  openModal(el('h2', {}, 'Delete "' + b.name + '"?'), el('p', { class: 'hint' }, 'Its lists and cards will be removed.'),
+    el('div', { class: 'row' }, el('button', { onclick: closeModal }, 'Cancel'),
+      el('button', { class: 'primary', onclick: () => {
+        data.boards = data.boards.filter(x => x.id !== b.id);
+        data.active = data.boards.length ? data.boards[0].id : null;
+        closeModal(); commit();
+      } }, 'Delete')));
+};
+
+/* =====================================================================
+   7. THE BONUS: AI BOARD SUMMARY (OpenRouter, free models)
+   - Create a free key at openrouter.ai/keys (no credit card).
+   - "openrouter/free" is a router that picks any currently free model,
+     so the code does not break when a specific free model is retired.
+   - The key is stored only in this browser (localStorage).
+   ===================================================================== */
+const KEY_STORE = 'boardwalk-lite-openrouter-key';
+const getKey = () => { try { return localStorage.getItem(KEY_STORE) || ''; } catch (e) { return ''; } };
+
+// Turn the board into plain text the model can read
+function boardAsText(board) {
+  return 'Board: ' + board.name + '\n' + board.lists.map(l =>
+    '\n' + l.title + ' (' + l.cards.length + ' cards)\n' +
+    (l.cards.map(c => '- ' + c.title + (c.notes ? ' (' + c.notes + ')' : '')).join('\n') || '- (empty)')
+  ).join('\n');
 }
-document.getElementById('generateBtn').onclick=generateSummary;
-document.getElementById('apiBtn').onclick=()=>{const old=localStorage.getItem(APIKEY)||'';const k=prompt('Paste a Gemini API key (stored only in this browser). Leave blank to remove it.',old);if(k!==null){if(k.trim())localStorage.setItem(APIKEY,k.trim());else localStorage.removeItem(APIKEY);generateSummary()}};
+
+async function askAI(board, key) {
+  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'openrouter/free',
+      messages: [
+        { role: 'system', content: 'You summarise kanban boards. Be brief and concrete. Use plain text, no markdown tables.' },
+        { role: 'user', content: 'Summarise this board in under 120 words: overall progress, anything that looks stuck, and the 2 most useful next steps.\n\n' + boardAsText(board) }
+      ]
+    })
+  });
+  const json = await res.json();
+  if (!res.ok) throw new Error((json.error && json.error.message) || 'Request failed (' + res.status + ')');
+  const text = json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+  if (!text) throw new Error('The model returned an empty answer. Try again.');
+  return text.trim();
+}
+
+function openSummary() {
+  const board = currentBoard();
+  if (!board) return;
+  const keyInput = el('input', { type: 'password', placeholder: 'sk-or-v1-...', value: getKey(), autocomplete: 'off' });
+  const output = el('div', { class: 'summary' }, 'Press "Summarise" to read your board.');
+  const run = el('button', { class: 'primary' }, 'Summarise');
+
+  run.onclick = async () => {
+    const key = keyInput.value.trim();
+    if (!key) { output.textContent = 'Paste your free OpenRouter key first.'; return; }
+    try { localStorage.setItem(KEY_STORE, key); } catch (e) {}
+    run.disabled = true; output.textContent = 'Thinking...';
+    try { output.textContent = await askAI(board, key); }
+    catch (err) { output.textContent = 'Could not get a summary: ' + err.message; }
+    run.disabled = false;
+  };
+
+  openModal(
+    el('h2', {}, 'AI summary of "' + board.name + '"'),
+    el('label', {}, 'OpenRouter API key', keyInput),
+    el('p', { class: 'hint' }, 'Get a free key at openrouter.ai/keys. It stays in this browser only. Use a free key, never one with money on it.'),
+    output,
+    el('div', { class: 'row' }, el('button', { onclick: closeModal }, 'Close'), run));
+}
+document.getElementById('summaryBtn').onclick = openSummary;
+
+// Start
 render();
 </script>
-</body></html>
+</body>
+</html>
